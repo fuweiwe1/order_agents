@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order Agent Workbench</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PI AGENT · SUPPORT OPERATIONS</p>
+        <h1>工单智能工作台</h1>
+      </div>
+      <div id="agent-status" class="status-pill" aria-live="polite">检查 Agent 配置…</div>
+    </header>
+
+    <main class="workspace">
+      <aside class="rail" aria-label="工单列表">
+        <section class="panel create-panel">
+          <div class="section-heading">
+            <h2>新建工单</h2>
+            <span>01</span>
+          </div>
+          <form id="ticket-form">
+            <label>标题<input id="title" name="title" minlength="3" maxlength="120" required></label>
+            <label>描述<textarea id="description" name="description" minlength="10" maxlength="5000" required></textarea></label>
+            <label>客户上下文（JSON）<textarea id="customer-context" name="customerContext" placeholder='{"orderId":"ORD-1001"}'></textarea></label>
+            <button class="primary" type="submit">创建工单</button>
+          </form>
+        </section>
+
+        <section class="panel list-panel">
+          <div class="section-heading">
+            <h2>工单队列</h2>
+            <span id="ticket-count">0</span>
+          </div>
+          <div id="ticket-list" class="ticket-list"></div>
+        </section>
+      </aside>
+
+      <section class="content" aria-live="polite">
+        <div id="notice" class="notice" hidden></div>
+        <section id="empty-state" class="panel empty-state">
+          <p class="eyebrow">NO TICKET SELECTED</p>
+          <h2>选择一张工单开始分析</h2>
+          <p>Agent 只会读取工单、调用固定 mock 查询，并提交可审阅的结构化建议。</p>
+        </section>
+        <div id="ticket-detail" hidden>
+          <section class="panel hero-panel">
+            <div id="ticket-meta" class="meta-row"></div>
+            <h2 id="detail-title"></h2>
+            <p id="detail-description" class="description"></p>
+            <pre id="detail-context"></pre>
+            <div class="actions">
+              <button id="analyze-button" class="primary" type="button">运行 Pi Agent 分析</button>
+              <span id="analysis-progress" class="muted"></span>
+            </div>
+          </section>
+
+          <section id="analysis-section" class="panel" hidden>
+            <div class="section-heading"><h2>结构化分析</h2><span>02</span></div>
+            <div id="analysis-summary" class="result-grid"></div>
+            <section class="subsection"><h3>证据</h3><div id="evidence-list"></div></section>
+            <section class="subsection"><h3>下一步与模拟动作</h3><div id="next-action"></div></section>
+            <details><summary>Pi 工具轨迹</summary><div id="tool-trace"></div></details>
+            <details><summary>服务端验证</summary><div id="validation"></div></details>
+          </section>
+
+          <section id="review-section" class="panel" hidden>
+            <div class="section-heading"><h2>人工审阅</h2><span>03</span></div>
+            <label>审阅备注<textarea id="review-comment" maxlength="500"></textarea></label>
+            <div class="review-fields">
+              <label>人工分类
+                <select id="review-category">
+                  <option value="">不修改</option><option>REFUND</option><option>LOGIN</option><option>INVOICE</option><option>LOGISTICS</option><option>OTHER</option>
+                </select>
+              </label>
+              <label>人工优先级
+                <select id="review-priority">
+                  <option value="">不修改</option><option>P0</option><option>P1</option><option>P2</option><option>P3</option>
+                </select>
+              </label>
+              <label>人工摘要（可选）<textarea id="review-summary" maxlength="500"></textarea></label>
+              <label>建议团队<input id="review-assignee-team" maxlength="120"></label>
+              <label>建议角色<input id="review-assignee-role" maxlength="120"></label>
+              <label>指派理由<input id="review-assignee-reason" maxlength="500"></label>
+            </div>
+            <div class="actions">
+              <button id="confirm-button" type="button">确认 Agent 建议</button>
+              <button id="modify-button" class="primary" type="button">保存人工修改</button>
+            </div>
+            <div id="review-result"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading"><h2>状态流转</h2><span>04</span></div>
+            <div id="status-actions" class="actions"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
